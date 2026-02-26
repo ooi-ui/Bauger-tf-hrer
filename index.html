@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="de" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONNTAG - Baugeräteführer (m/w/d)</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { font-family: 'DM Sans', sans-serif; }
+.gradient-bg { background: linear-gradient(135deg,#1e3a5f 0%,#0f2439 50%,#0a1628 100%); }
+.card { background: rgba(255,255,255,0.97); backdrop-filter: blur(4px); }
+.accent { background: linear-gradient(135deg,#f59e0b 0%,#d97706 100%); }
+.lang-btn:hover { transform: scale(1.05); transition: transform 0.2s; }
+.section-title { font-weight: 700; margin-top: 20px; }
+</style>
+</head>
+
+<body class="h-full gradient-bg text-gray-800">
+
+<div class="min-h-full px-4 py-8">
+
+  <!-- LANGUAGE SWITCH -->
+  <div class="max-w-5xl mx-auto mb-6 card p-4 rounded-xl shadow">
+    <div class="flex flex-wrap gap-2 items-center">
+      <span id="lang-label" class="text-sm font-semibold">🌐 Sprache:</span>
+
+      <button data-lang="de" class="lang-btn px-3 py-2 rounded bg-amber-500 text-white">🇩🇪 Deutsch</button>
+      <button data-lang="en" class="lang-btn px-3 py-2 rounded bg-gray-100">🇬🇧 English</button>
+      <button data-lang="pl" class="lang-btn px-3 py-2 rounded bg-gray-100">🇵🇱 Polski</button>
+      <button data-lang="tr" class="lang-btn px-3 py-2 rounded bg-gray-100">🇹🇷 Türkçe</button>
+      <button data-lang="ro" class="lang-btn px-3 py-2 rounded bg-gray-100">🇷🇴 Română</button>
+      <button data-lang="uk" class="lang-btn px-3 py-2 rounded bg-gray-100">🇺🇦 Українська</button>
+      <button data-lang="ru" class="lang-btn px-3 py-2 rounded bg-gray-100">🇷🇺 Русский</button>
+      <button data-lang="hr" class="lang-btn px-3 py-2 rounded bg-gray-100">🇭🇷 Hrvatski</button>
+      <button data-lang="sk" class="lang-btn px-3 py-2 rounded bg-gray-100">🇸🇰 Slovenčina</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="max-w-5xl mx-auto card rounded-2xl shadow overflow-hidden">
+
+    <div class="accent p-6">
+      <h1 id="job-title" class="text-2xl md:text-3xl font-bold text-white"></h1>
+      <p id="intro-text" class="text-white mt-2"></p>
+    </div>
+
+    <div class="p-6 space-y-4">
+      <h2 id="section1-title" class="section-title"></h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li id="job1"></li>
+        <li id="job2"></li>
+        <li id="job3"></li>
+      </ul>
+
+      <h2 id="section2-title" class="section-title"></h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li id="req1"></li>
+        <li id="req2"></li>
+        <li id="req3"></li>
+        <li id="req4"></li>
+      </ul>
+
+      <h2 id="section3-title" class="section-title"></h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li id="offer1"></li>
+        <li id="offer2"></li>
+        <li id="offer3"></li>
+      </ul>
+
+      <!-- APPLY BUTTON -->
+      <div class="text-center mt-6">
+        <a href="https://www.sonntag-bau.com/jobs-karriere/stellenmarkt/bewerbung?rep=9b208357-44ce-439d-a156-c6e771a4b156&job=47b6823a-af2f-4e22-a7ee-354bd2e2e40d"
+           class="inline-block px-6 py-3 rounded-full text-white font-semibold bg-amber-500 hover:bg-amber-600 transition-colors">
+          Jetzt Bewerben
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const translations = {
+
+de:{
+langLabel:"🌐 Sprache:",
+title:"Baugeräteführer (m/w/d)",
+intro:"Verstärke unsere Baustellenteams in Dörth und Bingen. Ab sofort!",
+s1:"Dein Job bei SONNTAG",
+j1:"Ausführen der Bauarbeiten hinsichtlich Termine, Kosten und Qualität",
+j2:"Selbstständiges Arbeiten mit modernen technischen Systemen und Maschinen",
+j3:"Einhaltung der Bestimmungen der Arbeitssicherheit sowie des Umwelt- und Gesundheitsschutzes",
+s2:"Du hast es drauf",
+r1:"Abgeschlossene Ausbildung oder entsprechende Berufserfahrung im Tiefbau",
+r2:"Teammitglied mit Tatendrang",
+r3:"Flexibilität und Mobilität für bundesweite Einsätze",
+r4:"Verantwortungsbewusstsein, Teamfähigkeit sowie Eigeninitiative",
+s3:"Wir haben was zu bieten – seit über 90 Jahren",
+o1:"Breites Aufgabenspektrum, sehr gute berufliche Perspektiven und attraktive Vergütung",
+o2:"Sicherer, unbefristeter Arbeitsplatz in einem Familienunternehmen, gutes Betriebsklima, hohe Wertschätzung",
+o3:"Moderne Fahrzeug- und Gerätetechnik"
+},
+
+en:{
+langLabel:"🌐 Language:",
+title:"Construction Equipment Operator (m/f/d)",
+intro:"Join our construction site teams in Dörth and Bingen. Starting immediately!",
+s1:"Your Job at SONNTAG",
+j1:"Execution of construction work with regard to deadlines, costs and quality",
+j2:"Independent work using modern technical systems and machinery",
+j3:"Compliance with occupational safety, environmental and health protection regulations",
+s2:"What You Bring",
+r1:"Completed vocational training or relevant professional experience in civil engineering",
+r2:"Motivated and committed team player",
+r3:"Flexibility and mobility for nationwide assignments",
+r4:"Sense of responsibility, teamwork skills and initiative",
+s3:"What We Offer – for over 90 years",
+o1:"Wide range of tasks, excellent career prospects and attractive remuneration",
+o2:"Secure permanent position in a family-owned company with a positive working atmosphere",
+o3:"Modern vehicle and equipment technology"
+},
+
+pl:{
+langLabel:"🌐 Język:",
+title:"Operator maszyn budowlanych (m/k/d)",
+intro:"Dołącz do naszych zespołów budowlanych w Dörth i Bingen. Od zaraz!",
+s1:"Twoja praca w SONNTAG",
+j1:"Wykonywanie robót budowlanych zgodnie z terminami, kosztami i jakością",
+j2:"Samodzielna praca z nowoczesnymi systemami technicznymi i maszynami",
+j3:"Przestrzeganie przepisów BHP oraz ochrony środowiska i zdrowia",
+s2:"Twoje kwalifikacje",
+r1:"Wykształcenie zawodowe lub doświadczenie w budownictwie ziemnym",
+r2:"Zaangażowany członek zespołu",
+r3:"Elastyczność i gotowość do pracy na terenie całego kraju",
+r4:"Odpowiedzialność, umiejętność pracy zespołowej i inicjatywa",
+s3:"Oferujemy – od ponad 90 lat",
+o1:"Szeroki zakres obowiązków, bardzo dobre perspektywy zawodowe i atrakcyjne wynagrodzenie",
+o2:"Stabilne, stałe zatrudnienie w firmie rodzinnej",
+o3:"Nowoczesny park maszynowy i pojazdy"
+},
+
+tr:{
+langLabel:"🌐 Dil:",
+title:"İnşaat Makinesi Operatörü (e/k/d)",
+intro:"Dörth ve Bingen’deki şantiye ekiplerimize katılın. Hemen başlayın!",
+s1:"SONNTAG’taki görevin",
+j1:"İnşaat çalışmalarının süre, maliyet ve kalite açısından yürütülmesi",
+j2:"Modern teknik sistemler ve makinelerle bağımsız çalışma",
+j3:"İş güvenliği ile çevre ve sağlık kurallarına uyum",
+s2:"Niteliklerin",
+r1:"Altyapı inşaatı alanında mesleki eğitim veya deneyim",
+r2:"Motivasyonu yüksek ekip üyesi",
+r3:"Almanya genelinde görevler için esneklik",
+r4:"Sorumluluk bilinci ve ekip çalışması",
+s3:"90 yılı aşkın süredir sunduklarımız",
+o1:"Geniş görev alanı ve cazip ücret",
+o2:"Aile şirketinde güvenli ve süresiz iş",
+o3:"Modern araç ve ekipman teknolojisi"
+},
+
+ro:{
+langLabel:"🌐 Limbă:",
+title:"Operator utilaje construcții (m/f/d)",
+intro:"Alătură-te echipelor noastre din Dörth și Bingen. Imediat!",
+s1:"Jobul tău la SONNTAG",
+j1:"Executarea lucrărilor conform termenelor, costurilor și calității",
+j2:"Lucru independent cu utilaje moderne",
+j3:"Respectarea normelor de securitate",
+s2:"Calificările tale",
+r1:"Calificare sau experiență în construcții civile",
+r2:"Spirit de echipă",
+r3:"Disponibilitate pentru deplasări",
+r4:"Responsabilitate și inițiativă",
+s3:"Ce oferim – de peste 90 de ani",
+o1:"Perspective excelente și salariu atractiv",
+o2:"Loc de muncă sigur pe perioadă nedeterminată",
+o3:"Tehnologie modernă"
+},
+
+uk:{
+langLabel:"🌐 Мова:",
+title:"Оператор будівельної техніки (ч/ж/інше)",
+intro:"Приєднуйтесь до наших команд у Дьорті та Бінгені. Негайно!",
+s1:"Ваша робота в SONNTAG",
+j1:"Виконання будівельних робіт відповідно до термінів і якості",
+j2:"Робота з сучасною технікою",
+j3:"Дотримання правил охорони праці",
+s2:"Ваш профіль",
+r1:"Освіта або досвід у сфері цивільного будівництва",
+r2:"Мотивований член команди",
+r3:"Готовність до відряджень",
+r4:"Відповідальність та ініціативність",
+s3:"Ми пропонуємо – понад 90 років досвіду",
+o1:"Кар’єрні перспективи та хороша оплата",
+o2:"Постійне місце роботи",
+o3:"Сучасна техніка"
+},
+
+ru:{
+langLabel:"🌐 Язык:",
+title:"Оператор строительной техники (м/ж/д)",
+intro:"Присоединяйтесь к нашим командам в Дёрте и Бингене. Немедленно!",
+s1:"Ваша работа в SONNTAG",
+j1:"Выполнение строительных работ согласно срокам и качеству",
+j2:"Работа с современной техникой",
+j3:"Соблюдение норм охраны труда",
+s2:"Ваш профиль",
+r1:"Образование или опыт в гражданском строительстве",
+r2:"Мотивированный член команды",
+r3:"Готовность к командировкам",
+r4:"Ответственность и инициативность",
+s3:"Мы предлагаем – более 90 лет опыта",
+o1:"Хорошая зарплата и перспективы",
+o2:"Постоянная работа",
+o3:"Современная техника"
+},
+
+hr:{
+langLabel:"🌐 Jezik:",
+title:"Rukovatelj građevinskim strojevima (m/ž/d)",
+intro:"Pridružite se našim timovima u Dörthu i Bingenu. Odmah!",
+s1:"Vaš posao u SONNTAG",
+j1:"Izvođenje radova prema rokovima i kvaliteti",
+j2:"Rad s modernim strojevima",
+j3:"Poštivanje zaštite na radu",
+s2:"Vaš profil",
+r1:"Obrazovanje ili iskustvo u niskogradnji",
+r2:"Motiviran član tima",
+r3:"Mobilnost unutar Njemačke",
+r4:"Odgovornost i inicijativa",
+s3:"Nudimo – više od 90 godina iskustva",
+o1:"Dobre mogućnosti napredovanja",
+o2:"Sigurno stalno zaposlenje",
+o3:"Moderna oprema"
+},
+
+sk:{
+langLabel:"🌐 Jazyk:",
+title:"Obsluha stavebných strojov (m/ž/d)",
+intro:"Pridajte sa k našim tímom v Dörthe a Bingene. Ihneď!",
+s1:"Vaša práca v SONNTAG",
+j1:"Realizácia stavebných prác podľa termínov a kvality",
+j2:"Práca s modernými strojmi",
+j3:"Dodržiavanie bezpečnostných predpisov",
+s2:"Váš profil",
+r1:"Vzdelanie alebo prax v oblasti inžinierskych stavieb",
+r2:"Motivovaný člen tímu",
+r3:"Flexibilita pre nasadenie po krajine",
+r4:"Zodpovednosť a iniciatíva",
+s3:"Ponúkame – viac ako 90 rokov skúseností",
+o1:"Atraktívne finančné ohodnotenie",
+o2:"Stabilné pracovné miesto",
+o3:"Moderná technika"
+}
+
+};
+
+const buttons = document.querySelectorAll('.lang-btn');
+let lastClick = 0;
+
+function setLanguage(lang){
+const now = Date.now();
+if(now - lastClick < 150) return;
+lastClick = now;
+
+const t = translations[lang];
+if(!t) return;
+
+document.getElementById("lang-label").textContent = t.langLabel;
+document.getElementById("job-title").textContent = t.title;
+document.getElementById("intro-text").textContent = t.intro;
+document.getElementById("section1-title").textContent = t.s1;
+document.getElementById("job1").textContent = t.j1;
+document.getElementById("job2").textContent = t.j2;
+document.getElementById("job3").textContent = t.j3;
+document.getElementById("section2-title").textContent = t.s2;
+document.getElementById("req1").textContent = t.r1;
+document.getElementById("req2").textContent = t.r2;
+document.getElementById("req3").textContent = t.r3;
+document.getElementById("req4").textContent = t.r4;
+document.getElementById("section3-title").textContent = t.s3;
+document.getElementById("offer1").textContent = t.o1;
+document.getElementById("offer2").textContent = t.o2;
+document.getElementById("offer3").textContent = t.o3;
+
+buttons.forEach(btn=>{
+btn.className = btn.dataset.lang===lang
+?'lang-btn px-3 py-2 rounded bg-amber-500 text-white'
+:'lang-btn px-3 py-2 rounded bg-gray-100';
+});
+}
+
+buttons.forEach(btn => btn.addEventListener('click', ()=>setLanguage(btn.dataset.lang)));
+setLanguage('de');
+</script>
+
+</body>
+</html>
